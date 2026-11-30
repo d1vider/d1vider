@@ -24,6 +24,7 @@ Built with **Tailwind CSS 4 + daisyUI 5** (Redline light/dark themes). The hub i
 | Hub text and layout | `../hub-src/src/App.jsx`, then rebuild |
 | Interiors / Technologies / Portfolio layout | their `index.html` (Tailwind + daisyUI classes), then rebuild the stylesheet |
 | Technologies services text | `tech/index.html` |
+| Technologies prices ("desde"), free-consultation text, launch-price banner | `tech/prices.js` (no rebuild needed) |
 | Logo files | `assets/img/`: `lockup.webp` = full logo (RPM meter joined to the name), `badge.webp` = meter only, `wordmark.webp` / `wordmark-lg.webp` = R3DL1NE name, `ring.webp` = empty ring the live meter is drawn on (`assets/gauge.js`) |
 
 ### Opening or closing Redline Interiors
