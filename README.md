@@ -45,6 +45,8 @@ WhatsApp line on every page.
       <td>My 2023 Hyundai Kona N: mods, photos and links.</td></tr>
   <tr><td>🖼️</td><td><a href="https://redlinehq.work/portfolio/"><b>Portfolio</b></a></td>
       <td>Finished work, with before/after photos.</td></tr>
+  <tr><td>🔗</td><td><a href="https://redlinehq.work/links/"><b>Links</b></a></td>
+      <td>All my links in one place: the Kona N, services, Instagram, PinkSlip and WhatsApp.</td></tr>
 </table>
 
 ## 🛠️ What I work with
