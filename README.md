@@ -2,7 +2,7 @@
 
 <p align="center">
   Developer and music producer from 🇵🇷 Puerto Rico.<br>
-  I build small, useful apps for Mac, and I make beats when I'm not coding.<br>
+  I build Mac apps and websites, run <a href="https://redlinehq.work">RedlineHQ</a>, and make beats when I'm not coding.<br>
   <sub>English · Español</sub>
 </p>
 
@@ -26,6 +26,27 @@
   </tr>
 </table>
 
+<br>
+
+<p>
+  <a href="https://redlinehq.work"><img src="https://redlinehq.work/assets/img/lockup.webp" height="56" alt="RedlineHQ"></a>
+</p>
+
+**[RedlineHQ](https://redlinehq.work)**: my business in the San Juan metro area, Puerto Rico. One bilingual site
+(Spanish / English, light and dark mode) that I designed and built, with online booking, quote forms and a
+WhatsApp line on every page.
+
+<table>
+  <tr><td>🧽</td><td><a href="https://redlinehq.work/interiors/"><b>Redline Interiors</b></a></td>
+      <td>Mobile interior detailing for cars and home furniture, with online booking synced to Google Calendar. <i>Opening soon.</i></td></tr>
+  <tr><td>💻</td><td><a href="https://redlinehq.work/tech/"><b>Redline Technologies</b></a></td>
+      <td>Tech consulting, remote support, custom PC builds and web pages. First consultation free.</td></tr>
+  <tr><td>🏁</td><td><a href="https://redlinehq.work/garage/"><b>Redline Garage</b></a></td>
+      <td>My 2023 Hyundai Kona N: mods, photos and links.</td></tr>
+  <tr><td>🖼️</td><td><a href="https://redlinehq.work/portfolio/"><b>Portfolio</b></a></td>
+      <td>Finished work, with before/after photos.</td></tr>
+</table>
+
 ## 🛠️ What I work with
 
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
@@ -34,11 +55,15 @@
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-663399?style=flat-square&logo=css&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-34A853?style=flat-square&logo=android&logoColor=white)
 
 - 🍎 Mac apps in Swift
+- 🌐 Websites for small businesses: online booking, quote forms, WhatsApp
 - 🤖 AI assistants and home automation
 - 📱 Android and custom ROMs, always up for a collab
 - 🎧 Music production
