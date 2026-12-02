@@ -1,0 +1,122 @@
+name: iOS app
+
+# Builds and runs the actual iOS app on a GitHub-hosted macOS runner, then uploads
+# screenshots of every screen. This is how the app gets compiled and looked at
+# without owning a Mac.
+#
+# Runner choice: macos-latest is arm64 and free with unlimited minutes on public
+# repositories. The Intel image (macos-15-intel) is billed per minute even for public
+# repos and is substantially slower; an iOS Simulator build does not need it.
+
+on:
+  push:
+    branches:
+      - main
+      - claude/cybersecurity-learning-app-k29rt4
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test, screenshot
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+          echo "--- available iOS runtimes ---"
+          xcrun simctl list runtimes | grep -i ios || true
+
+      # The domain layer, same suite that runs on Linux.
+      - name: Core package tests
+        working-directory: ProtocolAcademy/Core
+        run: swift test
+
+      # Device names change between Xcode releases, so pick whatever iPhone exists
+      # rather than hardcoding one and breaking on the next image update.
+      - name: Choose a simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+import json, sys
+devices = json.load(sys.stdin)["devices"]
+best = ""
+for runtime in sorted(devices, reverse=True):
+    if "iOS" not in runtime:
+        continue
+    for device in devices[runtime]:
+        if device.get("isAvailable") and "iPhone" in device.get("name", ""):
+            best = device["udid"]
+            break
+    if best:
+        break
+print(best)
+')
+          if [ -z "$UDID" ]; then echo "No iPhone simulator available"; exit 1; fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices available | grep "$UDID" || true
+
+      # Compiling and testing are separate steps so a build break is obvious at a
+      # glance rather than buried in test output.
+      - name: Build
+        working-directory: ProtocolAcademy
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project ProtocolAcademy.xcodeproj \
+            -scheme ProtocolAcademy \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: UI tests and screenshot tour
+        working-directory: ProtocolAcademy
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ProtocolAcademy.xcodeproj \
+            -scheme ProtocolAcademy \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/Results.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Export screenshots
+        if: always()
+        working-directory: ProtocolAcademy
+        run: |
+          mkdir -p build/screenshots
+          if [ -d build/Results.xcresult ]; then
+            xcrun xcresulttool export attachments \
+              --path build/Results.xcresult \
+              --output-path build/screenshots || echo "attachment export unavailable"
+          fi
+          find build/screenshots -type f | head -50 || true
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: ProtocolAcademy/build/screenshots
+          if-no-files-found: warn
+
+      - name: Upload result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresult
+          path: ProtocolAcademy/build/Results.xcresult
+          if-no-files-found: warn
+          retention-days: 7

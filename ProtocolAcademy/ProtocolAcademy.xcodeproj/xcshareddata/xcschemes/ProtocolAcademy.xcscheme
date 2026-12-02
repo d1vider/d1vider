@@ -38,16 +38,6 @@
                ReferencedContainer = "container:ProtocolAcademy.xcodeproj">
             </BuildableReference>
          </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "ProtocolAcademyCoreTests"
-               BuildableName = "ProtocolAcademyCoreTests"
-               BlueprintName = "ProtocolAcademyCoreTests"
-               ReferencedContainer = "container:Core">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
