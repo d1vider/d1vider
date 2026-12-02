@@ -54,7 +54,7 @@ final class PurchaseService {
 
     init() {
         // Listening starts before any purchase can happen, so a transaction approved
-        // outside the app is never missed.
+        // outside the app — Ask to Buy, a redemption, a family share — is never missed.
         updatesTask = Task { [weak self] in
             for await update in Transaction.updates {
                 guard let self else { return }
@@ -63,7 +63,10 @@ final class PurchaseService {
         }
     }
 
-    deinit { updatesTask?.cancel() }
+    // No deinit: a nonisolated deinit cannot touch a @MainActor property, and it is
+    // not needed. The listener holds only a weak reference, so if this object is ever
+    // released the loop sees nil and returns on the next transaction. In practice it
+    // lives for the lifetime of the app.
 
     func start() async {
         await refreshEntitlements()
