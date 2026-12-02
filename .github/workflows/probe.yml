@@ -1,0 +1,42 @@
+name: Runner probe
+
+# Diagnostic only: works out which runner labels this account can actually get.
+# The iOS job sat queued for 15 minutes on macos-latest and was cancelled without
+# ever being assigned a runner, so this checks whether that is specific to macOS,
+# specific to a label, or general.
+#
+# Safe to delete once the answer is known.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe.yml'
+
+jobs:
+  linux:
+    name: "control: ubuntu-latest"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "ubuntu runner OK on $(uname -m)"
+
+  mac_latest:
+    name: macos-latest
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          echo "macos-latest OK on $(uname -m)"
+          sw_vers
+          xcodebuild -version
+
+  mac_15:
+    name: macos-15
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - run: |
+          echo "macos-15 OK on $(uname -m)"
+          sw_vers
+          xcodebuild -version
