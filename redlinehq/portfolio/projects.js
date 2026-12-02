@@ -17,6 +17,25 @@
  */
 window.PROJECTS = [
   {
+    id: "clipboard-history",
+    category: "tech",
+    date: "2026-12",
+    title: { es: "Clipboard History para Mac", en: "Clipboard History for Mac" },
+    summary: {
+      es: "Mi propia app para Mac: el historial del portapapeles de Windows (Win+V), hecho para Mac. Con ⇧⌘V aparece todo lo que copiaste (texto, enlaces, imágenes y capturas de pantalla) al lado del cursor, y con un clic se pega. Guarda capturas en Fotos, arrastra cualquier cosa a otra app, y se actualiza con un clic.",
+      en: "My own Mac app: Windows' clipboard history (Win+V), built for the Mac. Press ⇧⌘V to see everything you copied (text, links, images and screenshots) right next to your cursor, and click to paste. Save screenshots to Photos, drag anything into another app, and update with one click.",
+    },
+    tags: ["Swift", "SwiftUI", "macOS", { es: "App propia", en: "My own app" }],
+    image: "img/clipboard-history.webp",
+    gallery: [
+      { src: "img/clipboard-save.webp", caption: { es: "Guarda cualquier captura en Fotos o como archivo", en: "Save any screenshot to Photos or as a file" } },
+      { src: "img/clipboard-panel.webp", caption: { es: "Lo que copiaste, al lado del cursor", en: "Your recent copies, right next to your cursor" } },
+      { src: "img/clipboard-menu.webp", caption: { es: "Vive en la barra de menú", en: "Lives in the menu bar" } },
+    ],
+    link: "https://9943671112177.gumroad.com/l/clipboard-history",
+    linkLabel: { es: "Prueba gratis 14 días", en: "Try it free for 14 days" },
+  },
+  {
     id: "kia-forte-floor",
     category: "interiors",
     date: "2026-11",
