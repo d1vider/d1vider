@@ -1,0 +1,28 @@
+name: Core tests
+
+# The domain layer has no SwiftUI, UIKit, or StoreKit in it, so it builds and tests
+# on Linux. That means every rule about scoring, review scheduling, entitlements, and
+# ad pacing is verified on every push without needing a Mac runner.
+on:
+  push:
+    paths:
+      - 'ProtocolAcademy/Core/**'
+      - '.github/workflows/core-tests.yml'
+  pull_request:
+    paths:
+      - 'ProtocolAcademy/Core/**'
+      - '.github/workflows/core-tests.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        working-directory: ProtocolAcademy/Core
+        run: swift build
+      - name: Test
+        working-directory: ProtocolAcademy/Core
+        run: swift test

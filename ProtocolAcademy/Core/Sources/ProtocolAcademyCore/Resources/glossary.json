@@ -1,0 +1,266 @@
+{
+  "terms": [
+    {
+      "id": "forward-secrecy",
+      "term": "Forward secrecy",
+      "definition": "Session keys are derived from ephemeral values that are thrown away afterwards, so they cannot be recovered later from a long-term key.",
+      "whyItMatters": "It decides what an attacker gets from stealing a server key today: nothing from last year's recorded traffic, or all of it.",
+      "seenIn": [
+        "tls13",
+        "wpa3",
+        "signal",
+        "smime"
+      ]
+    },
+    {
+      "id": "aead",
+      "term": "AEAD",
+      "definition": "Authenticated Encryption with Associated Data — one primitive that encrypts and authenticates in a single operation.",
+      "whyItMatters": "Composing encryption and authentication by hand produced a decade of padding-oracle bugs. AEAD removes the chance to get the order wrong.",
+      "seenIn": [
+        "tls13",
+        "dtls",
+        "srtp"
+      ]
+    },
+    {
+      "id": "downgrade",
+      "term": "Downgrade attack",
+      "definition": "Forcing two parties to negotiate an older or weaker mode that one of them still supports.",
+      "whyItMatters": "A system is only as strong as the weakest mode it will still accept, which is why removing options is itself a security measure.",
+      "seenIn": [
+        "tls13",
+        "wpa3",
+        "ipsec"
+      ]
+    },
+    {
+      "id": "offline-attack",
+      "term": "Offline attack",
+      "definition": "Capturing material that lets an attacker test guesses on their own hardware, with no further contact with the target.",
+      "whyItMatters": "Rate limits and lockouts do not apply offline. Only entropy protects you, which is why a captured WPA2 handshake or a Kerberos service ticket is so valuable.",
+      "seenIn": [
+        "wpa3",
+        "kerberos",
+        "radius"
+      ]
+    },
+    {
+      "id": "replay",
+      "term": "Replay attack",
+      "definition": "Re-sending a previously valid message so it is accepted a second time.",
+      "whyItMatters": "Anything that authenticates without binding to a nonce, timestamp, or sequence number can usually be replayed — which is why TLS 0-RTT data must be idempotent.",
+      "seenIn": [
+        "kerberos",
+        "dtls",
+        "srtp",
+        "saml"
+      ]
+    },
+    {
+      "id": "mitm",
+      "term": "Man in the middle",
+      "definition": "An attacker positioned between two parties who can read and modify what passes.",
+      "whyItMatters": "Almost every protocol here exists to make this position useless. The ones that fail usually fail because someone skipped certificate validation.",
+      "seenIn": [
+        "https",
+        "ssh",
+        "dot1x",
+        "tls13"
+      ]
+    },
+    {
+      "id": "tofu",
+      "term": "Trust on first use",
+      "definition": "Accepting an identity the first time you see it, and detecting changes afterwards.",
+      "whyItMatters": "It shrinks the attack window to one moment, but that moment is real — and people click through the warning that would have caught it.",
+      "seenIn": [
+        "ssh",
+        "wireguard"
+      ]
+    },
+    {
+      "id": "pki",
+      "term": "Public key infrastructure",
+      "definition": "The certificate authorities, certificates, and revocation machinery that bind public keys to names.",
+      "whyItMatters": "It converts 'I trust a handful of root certificates' into 'I can verify millions of servers', at the cost of trusting every one of those roots.",
+      "seenIn": [
+        "tls13",
+        "mtls",
+        "smime",
+        "dot1x"
+      ]
+    },
+    {
+      "id": "bearer-token",
+      "term": "Bearer token",
+      "definition": "A credential that works for whoever holds it, with no proof that they are the intended holder.",
+      "whyItMatters": "Leak it in a log, a crash report, or a misconfigured proxy and it is game over until rotation. This is the core weakness of OAuth access tokens.",
+      "seenIn": [
+        "oauth2",
+        "oidc",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "proof-of-possession",
+      "term": "Proof of possession",
+      "definition": "Proving you hold a private key by signing something, instead of presenting a secret the verifier could reuse.",
+      "whyItMatters": "Captured traffic gives the attacker nothing reusable, which is the structural advantage of mTLS and WebAuthn over API keys.",
+      "seenIn": [
+        "mtls",
+        "fido2",
+        "ssh"
+      ]
+    },
+    {
+      "id": "origin-binding",
+      "term": "Origin binding",
+      "definition": "A credential that is cryptographically scoped to one website and refuses to work anywhere else.",
+      "whyItMatters": "It is why WebAuthn resists phishing mechanically rather than relying on the user noticing a wrong domain.",
+      "seenIn": [
+        "fido2"
+      ]
+    },
+    {
+      "id": "key-rotation",
+      "term": "Key rotation",
+      "definition": "Replacing keys on a schedule so a stolen one stops working on its own.",
+      "whyItMatters": "Short lifetimes make revocation — which is unreliable in practice — much less important. This is what made mTLS deployable in service meshes.",
+      "seenIn": [
+        "mtls",
+        "dnssec",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "revocation",
+      "term": "Revocation",
+      "definition": "Declaring a still-valid credential invalid before it expires.",
+      "whyItMatters": "Widely specified and widely skipped for latency reasons, which is why short-lived credentials beat revocation lists in practice.",
+      "seenIn": [
+        "mtls",
+        "openvpn",
+        "smime"
+      ]
+    },
+    {
+      "id": "nonce",
+      "term": "Nonce",
+      "definition": "A number used once, included so a response cannot be reused for a different request.",
+      "whyItMatters": "It is the smallest building block of replay protection and appears in nearly every protocol in this app.",
+      "seenIn": [
+        "oidc",
+        "srtp",
+        "kerberos"
+      ]
+    },
+    {
+      "id": "metadata",
+      "term": "Metadata",
+      "definition": "Who talked to whom, when, how often, and how much — as opposed to what was said.",
+      "whyItMatters": "Encryption protects content. Metadata frequently reveals more, and hiding it is a separate and much harder engineering problem.",
+      "seenIn": [
+        "signal",
+        "https",
+        "srtp"
+      ]
+    },
+    {
+      "id": "traffic-analysis",
+      "term": "Traffic analysis",
+      "definition": "Inferring content from packet sizes, timing, and direction without breaking any encryption.",
+      "whyItMatters": "Variable-bitrate codecs leak phrases from encrypted calls. The shape of traffic is data too.",
+      "seenIn": [
+        "srtp",
+        "https",
+        "tls13"
+      ]
+    },
+    {
+      "id": "amplification",
+      "term": "Amplification attack",
+      "definition": "Sending a small spoofed request that triggers a large reply aimed at a victim.",
+      "whyItMatters": "Any UDP service that answers before validating the source address can be turned into a weapon against someone else.",
+      "seenIn": [
+        "dtls",
+        "snmpv3",
+        "dnssec"
+      ]
+    },
+    {
+      "id": "threat-model",
+      "term": "Threat model",
+      "definition": "An explicit statement of who you are defending against and what you are conceding.",
+      "whyItMatters": "'Is this secure?' has no answer without one. Every protocol in this app lists what it does not protect for exactly this reason.",
+      "seenIn": [
+        "tls13",
+        "ipsec",
+        "signal"
+      ]
+    },
+    {
+      "id": "defence-in-depth",
+      "term": "Defence in depth",
+      "definition": "Layering controls so that one failure is not a total failure.",
+      "whyItMatters": "It is why IPsec and TLS are used together, and why 802.1X is paired with segmentation rather than trusted alone.",
+      "seenIn": [
+        "ipsec",
+        "dot1x",
+        "https"
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "term": "Least privilege",
+      "definition": "Granting the narrowest access that still lets the job get done.",
+      "whyItMatters": "OAuth scopes, TACACS+ per-command rules, and SNMP access views are all the same idea in different clothing.",
+      "seenIn": [
+        "oauth2",
+        "tacacs",
+        "snmpv3"
+      ]
+    },
+    {
+      "id": "fail-closed",
+      "term": "Fail closed",
+      "definition": "Denying access when a check cannot be completed, rather than letting it through.",
+      "whyItMatters": "Correct, and operationally unforgiving — an expired DNSSEC signature takes a domain off the internet rather than degrading quietly.",
+      "seenIn": [
+        "dnssec",
+        "dot1x",
+        "tacacs"
+      ]
+    },
+    {
+      "id": "shared-secret",
+      "term": "Shared secret",
+      "definition": "A credential known to more than one party, such as a pre-shared key or community string.",
+      "whyItMatters": "A secret shared with fifty devices is a secret shared with everyone who can read any one of them. It is the usual weak point in otherwise sound protocols.",
+      "seenIn": [
+        "ipsec",
+        "radius",
+        "snmpv3",
+        "tacacs"
+      ]
+    },
+    {
+      "id": "post-compromise",
+      "term": "Post-compromise security",
+      "definition": "Recovering secrecy after an attacker has already stolen key material.",
+      "whyItMatters": "Rare and valuable. The Signal protocol's Diffie-Hellman ratchet locks a passive attacker back out once the conversation changes direction.",
+      "seenIn": [
+        "signal"
+      ]
+    },
+    {
+      "id": "alignment",
+      "term": "Alignment",
+      "definition": "Requiring the domain that passed an authentication check to match the domain the human actually sees.",
+      "whyItMatters": "Without it, SPF and DKIM prove something true about a field nobody reads. It is the entire point of DMARC.",
+      "seenIn": [
+        "emailauth"
+      ]
+    }
+  ]
+}

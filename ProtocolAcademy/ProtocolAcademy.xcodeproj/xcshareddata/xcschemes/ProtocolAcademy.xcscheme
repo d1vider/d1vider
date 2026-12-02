@@ -33,9 +33,19 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1A000000000000000000000B"
-               BuildableName = "ProtocolAcademyTests.xctest"
-               BlueprintName = "ProtocolAcademyTests"
+               BuildableName = "ProtocolAcademyUITests.xctest"
+               BlueprintName = "ProtocolAcademyUITests"
                ReferencedContainer = "container:ProtocolAcademy.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ProtocolAcademyCoreTests"
+               BuildableName = "ProtocolAcademyCoreTests"
+               BlueprintName = "ProtocolAcademyCoreTests"
+               ReferencedContainer = "container:Core">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -81,11 +91,6 @@
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
-   <AnalyzeAction
-      buildConfiguration = "Debug">
-   </AnalyzeAction>
-   <ArchiveAction
-      buildConfiguration = "Release"
-      revealArchiveInOrganizer = "YES">
-   </ArchiveAction>
+   <AnalyzeAction buildConfiguration = "Debug"></AnalyzeAction>
+   <ArchiveAction buildConfiguration = "Release" revealArchiveInOrganizer = "YES"></ArchiveAction>
 </Scheme>

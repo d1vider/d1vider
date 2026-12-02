@@ -6,16 +6,30 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1A0000000000000000000020 /* ProtocolAcademyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 1A000000000000000000001F /* ProtocolAcademyCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1A000000000000000000001C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A000000000000000000000A;
+			remoteInfo = ProtocolAcademy;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		1A0000000000000000000004 /* ProtocolAcademy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProtocolAcademy.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1A0000000000000000000005 /* ProtocolAcademyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProtocolAcademyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000000000000000000005 /* ProtocolAcademyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ProtocolAcademyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A0000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A0000000000000000000009 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		1A0000000000000000000006 /* ProtocolAcademy */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ProtocolAcademy; sourceTree = "<group>"; };
-		1A0000000000000000000007 /* ProtocolAcademyTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ProtocolAcademyTests; sourceTree = "<group>"; };
+		1A0000000000000000000006 /* ProtocolAcademy */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App/ProtocolAcademy; sourceTree = "<group>"; };
+		1A0000000000000000000007 /* ProtocolAcademyUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App/ProtocolAcademyUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -23,6 +37,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A0000000000000000000020 /* ProtocolAcademyCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -40,7 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000006 /* ProtocolAcademy */,
-				1A0000000000000000000007 /* ProtocolAcademyTests */,
+				1A0000000000000000000007 /* ProtocolAcademyUITests */,
 				1A000000000000000000001D /* Config */,
 				1A0000000000000000000009 /* Products.storekit */,
 				1A0000000000000000000003 /* Products */,
@@ -51,7 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000004 /* ProtocolAcademy.app */,
-				1A0000000000000000000005 /* ProtocolAcademyTests.xctest */,
+				1A0000000000000000000005 /* ProtocolAcademyUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,13 +98,16 @@
 				1A0000000000000000000006 /* ProtocolAcademy */,
 			);
 			name = ProtocolAcademy;
+			packageProductDependencies = (
+				1A000000000000000000001F /* ProtocolAcademyCore */,
+			);
 			productName = ProtocolAcademy;
 			productReference = 1A0000000000000000000004 /* ProtocolAcademy.app */;
 			productType = "com.apple.product-type.application";
 		};
-		1A000000000000000000000B /* ProtocolAcademyTests */ = {
+		1A000000000000000000000B /* ProtocolAcademyUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 1A0000000000000000000018 /* Build configuration list for PBXNativeTarget "ProtocolAcademyTests" */;
+			buildConfigurationList = 1A0000000000000000000018 /* Build configuration list for PBXNativeTarget "ProtocolAcademyUITests" */;
 			buildPhases = (
 				1A000000000000000000000F /* Sources */,
 				1A0000000000000000000010 /* Frameworks */,
@@ -101,12 +119,12 @@
 				1A000000000000000000001B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				1A0000000000000000000007 /* ProtocolAcademyTests */,
+				1A0000000000000000000007 /* ProtocolAcademyUITests */,
 			);
-			name = ProtocolAcademyTests;
-			productName = ProtocolAcademyTests;
-			productReference = 1A0000000000000000000005 /* ProtocolAcademyTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
+			name = ProtocolAcademyUITests;
+			productName = ProtocolAcademyUITests;
+			productReference = 1A0000000000000000000005 /* ProtocolAcademyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -136,13 +154,16 @@
 			);
 			mainGroup = 1A0000000000000000000002;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1A000000000000000000001E /* XCLocalSwiftPackageReference "Core" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1A0000000000000000000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				1A000000000000000000000A /* ProtocolAcademy */,
-				1A000000000000000000000B /* ProtocolAcademyTests */,
+				1A000000000000000000000B /* ProtocolAcademyUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -188,16 +209,6 @@
 			targetProxy = 1A000000000000000000001C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
-
-/* Begin PBXContainerItemProxy section */
-		1A000000000000000000001C /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 1A0000000000000000000001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 1A000000000000000000000A;
-			remoteInfo = ProtocolAcademy;
-		};
-/* End PBXContainerItemProxy section */
 
 /* Begin XCBuildConfiguration section */
 		1A0000000000000000000013 /* Debug */ = {
@@ -276,7 +287,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -300,7 +310,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -320,32 +329,28 @@
 		1A0000000000000000000019 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.d1vider.protocolacademy.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.d1vider.protocolacademy.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ProtocolAcademy.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ProtocolAcademy";
+				TEST_TARGET_NAME = ProtocolAcademy;
 			};
 			name = Debug;
 		};
 		1A000000000000000000001A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.d1vider.protocolacademy.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.d1vider.protocolacademy.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ProtocolAcademy.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ProtocolAcademy";
+				TEST_TARGET_NAME = ProtocolAcademy;
 			};
 			name = Release;
 		};
@@ -370,7 +375,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		1A0000000000000000000018 /* Build configuration list for PBXNativeTarget "ProtocolAcademyTests" */ = {
+		1A0000000000000000000018 /* Build configuration list for PBXNativeTarget "ProtocolAcademyUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				1A0000000000000000000019 /* Debug */,
@@ -380,6 +385,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1A000000000000000000001E /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1A000000000000000000001F /* ProtocolAcademyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ProtocolAcademyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1A0000000000000000000001 /* Project object */;
 }

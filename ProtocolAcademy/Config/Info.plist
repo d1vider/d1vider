@@ -21,14 +21,14 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 
-	<!-- Export compliance. The app uses only Apple-provided TLS for App Store
-	     traffic and implements no cryptography of its own, so it qualifies for the
-	     exemption. Declaring it here avoids being asked on every TestFlight upload. -->
+	<!-- The app implements no cryptography of its own and only uses Apple's TLS via
+	     StoreKit, which qualifies for the export exemption. Declaring it here stops
+	     TestFlight asking on every upload. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 
-	<!-- Shown by iOS if the user opts in to personalised ads in Settings. The app
-	     never requests tracking on launch. -->
+	<!-- Shown only if the user turns on personalised ads in Settings. The app never
+	     requests tracking at launch. -->
 	<key>NSUserTrackingUsageDescription</key>
 	<string>Allow tracking to receive ads relevant to you. Choosing not to allow it keeps ads non-personalised — the app works exactly the same either way.</string>
 

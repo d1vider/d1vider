@@ -1,0 +1,84 @@
+{
+  "tracks": [
+    {
+      "id": "web-foundations",
+      "title": "Web Security Foundations",
+      "summary": "How a browser request is protected, from the name lookup to the byte stream.",
+      "outcome": "Explain exactly what a padlock does and does not prove, and why HSTS and DNSSEC exist.",
+      "symbolName": "globe.americas.fill",
+      "protocolIDs": [
+        "https",
+        "tls13",
+        "dnssec",
+        "mtls"
+      ]
+    },
+    {
+      "id": "remote-access",
+      "title": "Remote Access & VPNs",
+      "summary": "Getting into a machine or a network from somewhere else, safely.",
+      "outcome": "Choose between SSH, IPsec, WireGuard, and OpenVPN for a given situation and defend the choice.",
+      "symbolName": "network",
+      "protocolIDs": [
+        "ssh",
+        "sftp",
+        "ipsec",
+        "wireguard",
+        "openvpn"
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identity & Single Sign-On",
+      "summary": "Who is this, who says so, and what are they allowed to do.",
+      "outcome": "Tell authentication from authorisation, and know which protocol answers which question.",
+      "symbolName": "person.badge.key.fill",
+      "protocolIDs": [
+        "oauth2",
+        "oidc",
+        "saml",
+        "kerberos",
+        "fido2"
+      ]
+    },
+    {
+      "id": "network-access",
+      "title": "Network Access Control",
+      "summary": "Deciding what may join the network at all, and what it may do once it has.",
+      "outcome": "Design Wi-Fi and switch-port authentication, and spot the exceptions attackers use.",
+      "symbolName": "wifi.router.fill",
+      "protocolIDs": [
+        "wpa3",
+        "dot1x",
+        "radius",
+        "tacacs",
+        "snmpv3"
+      ]
+    },
+    {
+      "id": "messaging",
+      "title": "Private Messaging & Email",
+      "summary": "Protecting content that sits on someone else's server after it arrives.",
+      "outcome": "Explain forward secrecy, and why email encryption never got the properties messaging did.",
+      "symbolName": "envelope.badge.shield.half.filled.fill",
+      "protocolIDs": [
+        "emailauth",
+        "signal",
+        "smime",
+        "openpgp"
+      ]
+    },
+    {
+      "id": "realtime",
+      "title": "Real-Time Media",
+      "summary": "Encrypting voice and video, where a late packet is a useless packet.",
+      "outcome": "Describe how a WebRTC call is secured and where group calls stop being end-to-end.",
+      "symbolName": "waveform",
+      "protocolIDs": [
+        "dtls",
+        "srtp",
+        "signal"
+      ]
+    }
+  ]
+}

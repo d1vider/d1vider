@@ -25,7 +25,7 @@
       "internalID" : "B2C3D4E5",
       "localizations" : [
         {
-          "description" : "Unlock all 25 protocols with their full breakdowns, key concepts, guided lessons, and quizzes.",
+          "description" : "Unlock all 25 protocols — full breakdowns, guided lessons, quizzes, and every learning track.",
           "displayName" : "Full Protocol Library",
           "locale" : "en_US"
         }
@@ -40,7 +40,7 @@
       "internalID" : "C3D4E5F6",
       "localizations" : [
         {
-          "description" : "Everything in one purchase: the complete protocol library, all training modules, and no ads.",
+          "description" : "Everything in one purchase: the complete library, all training, all tracks, and no ads.",
           "displayName" : "Academy Pro",
           "locale" : "en_US"
         }
