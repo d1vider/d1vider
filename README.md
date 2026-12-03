@@ -73,4 +73,4 @@ WhatsApp line on every page.
 ## 📫 Get in touch
 
 Questions about my apps, ideas, or want to work together?
-Email me at **dubtronix2@gmail.com** or [open an issue](https://github.com/d1vider/clipboard-history/issues).
+Email me at **citas@redlinehq.work** or [open an issue](https://github.com/d1vider/clipboard-history/issues).
