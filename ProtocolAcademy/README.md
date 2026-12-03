@@ -99,6 +99,27 @@ one of them has a test:
 | One interstitial per three minutes, max | The usual rejection reason |
 | Non-personalised unless opted in | ATT is requested from Settings, never at launch |
 
+## Seeing it without a Mac
+
+Every push builds the real app on a GitHub-hosted macOS runner, runs the UI tests
+on an iPhone simulator, and uploads a screenshot of each screen.
+
+**github.com/d1vider/d1vider/actions** → newest **iOS app** run → **Artifacts** →
+`screenshots` — thirteen named PNGs (`01-Today.png` … `13-Paywall-Restore-And-Legal.png`),
+downloadable from any device.
+
+The runner is `macos-latest`, which is arm64 and free with unlimited minutes on
+public repositories. The Intel image (`macos-15-intel`) is billed per minute even
+for public repos and is not needed for a simulator build; `macos-13` was retired in
+December 2025.
+
+Two notes on what the screenshots do and do not prove. They show the layout works on
+a real device — they are not proof the purchase flow transacts, which needs sandbox
+testing on hardware. And the prices shown come from a `#if DEBUG` stub enabled by the
+`-store-preview` launch argument, because `xcodebuild test` does not pass the
+scheme's StoreKit configuration through to the app under test. Running the app from
+Xcode uses the real configuration.
+
 ## Getting started
 
 ```bash
@@ -136,7 +157,12 @@ cd ProtocolAcademy/Core && swift test     # 59 tests, ~0.01s, no simulator
 launches, all four tabs open, a free user reaches real content, and the paywall shows
 Restore Purchases plus both legal links.
 
-CI runs the core suite on every push to `Core` — see `.github/workflows/core-tests.yml`.
+Two workflows run in CI:
+
+- `.github/workflows/core-tests.yml` — the core suite in a Linux Swift container on
+  every push to `Core/`. Fast, and proves the domain layer needs no Apple platform.
+- `.github/workflows/ios.yml` — builds the app on macOS, runs the UI tests on a
+  simulator, and uploads the screenshots described above.
 
 ## Before submitting
 
