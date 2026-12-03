@@ -15,6 +15,11 @@ on:
       - claude/cybersecurity-learning-app-k29rt4
   pull_request:
   workflow_dispatch:
+    inputs:
+      preview:
+        description: "Print downscaled screenshots into the job log"
+        type: boolean
+        default: false
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -87,8 +92,28 @@ jobs:
             xcrun xcresulttool export attachments \
               --path build/Results.xcresult \
               --output-path build/screenshots || echo "attachment export unavailable"
+            # The exporter writes UUID filenames; give them their test-supplied names.
+            python3 "$GITHUB_WORKSPACE/.github/scripts/rename_attachments.py" build/screenshots || true
           fi
-          find build/screenshots -type f | head -50 || true
+          ls -la build/screenshots || true
+
+      # Opt-in. Artifact downloads redirect to Azure blob storage, which some
+      # networks block; this makes a run self-contained by putting thumbnails in the
+      # log itself. Off by default because base64 is noise for a human reader.
+      - name: Preview screenshots in the log
+        if: ${{ always() && inputs.preview }}
+        working-directory: ProtocolAcademy
+        run: |
+          shopt -s nullglob
+          for f in build/screenshots/*.png; do
+            cp "$f" /tmp/preview.png
+            sips --resampleWidth 300 --setProperty format jpeg \
+                 --setProperty formatOptions 45 \
+                 /tmp/preview.png --out /tmp/preview.jpg >/dev/null 2>&1 || continue
+            echo "###SHOT_BEGIN $(basename "$f")"
+            base64 -i /tmp/preview.jpg
+            echo "###SHOT_END"
+          done
 
       - name: Upload screenshots
         if: always()
