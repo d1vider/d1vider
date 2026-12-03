@@ -97,6 +97,38 @@ final class PurchaseService {
         products.first { $0.id == id.rawValue }
     }
 
+    /// Rows for the paywall, in display order, whether or not the App Store answered.
+    var displayProducts: [DisplayProduct] {
+        #if DEBUG
+        if Self.isStorePreviewEnabled { return Self.previewProducts }
+        #endif
+        return StoreProductID.displayOrder.map { id in
+            let storeKitProduct = product(for: id)
+            return DisplayProduct(
+                id: id,
+                title: storeKitProduct?.displayName,
+                detail: storeKitProduct?.description,
+                price: storeKitProduct?.displayPrice
+            )
+        }
+    }
+
+    #if DEBUG
+    /// `xcodebuild test` does not propagate the scheme's StoreKit configuration to
+    /// the app under test, so every CI screenshot of the paywall would otherwise show
+    /// the no-price fallback. This supplies representative prices when the UI tests
+    /// ask for it. Compiled out of release builds entirely.
+    static var isStorePreviewEnabled: Bool {
+        ProcessInfo.processInfo.arguments.contains("-store-preview")
+    }
+
+    private static let previewProducts: [DisplayProduct] = [
+        DisplayProduct(id: .removeAds, price: "$1.99"),
+        DisplayProduct(id: .fullLibrary, price: "$4.99"),
+        DisplayProduct(id: .pro, price: "$5.99"),
+    ]
+    #endif
+
     // MARK: - Buying
 
     @discardableResult

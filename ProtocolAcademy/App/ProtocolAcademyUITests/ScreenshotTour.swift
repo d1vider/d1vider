@@ -14,7 +14,10 @@ final class ScreenshotTour: XCTestCase {
         super.setUp()
         continueAfterFailure = true
         app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                                 // xcodebuild does not pass the scheme's StoreKit
+                                 // configuration through to the app under test.
+                                 "-store-preview"]
         app.launch()
     }
 

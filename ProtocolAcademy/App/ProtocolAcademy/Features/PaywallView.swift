@@ -28,20 +28,22 @@ struct PaywallView: View {
                         allUnlocked
                     } else {
                         VStack(spacing: 12) {
-                            ForEach(StoreProductID.displayOrder, id: \.rawValue) { id in
+                            ForEach(store.displayProducts) { item in
                                 StoreProductRow(
-                                    id: id,
-                                    product: store.product(for: id),
-                                    isOwned: store.resolved.isRedundant(id),
-                                    isPurchasing: store.purchasingProductID == id,
-                                    isRecommended: id == .pro
+                                    item: item,
+                                    isOwned: store.resolved.isRedundant(item.id),
+                                    isPurchasing: store.purchasingProductID == item.id,
+                                    isRecommended: item.id == .pro
                                 ) {
-                                    Task { await buy(id) }
+                                    Task { await buy(item.id) }
                                 }
                             }
                         }
 
-                        if store.products.isEmpty && !store.isLoadingProducts { unavailable }
+                        if store.displayProducts.allSatisfy({ !$0.isPurchasable }),
+                           !store.isLoadingProducts {
+                            unavailable
+                        }
                     }
 
                     footer
@@ -167,17 +169,17 @@ struct PaywallView: View {
 }
 
 struct StoreProductRow: View {
-    let id: StoreProductID
-    /// Nil when App Store metadata could not be fetched — the row still renders, but
-    /// the buy button is disabled because no price can be shown.
-    let product: Product?
+    /// Carries its own copy for display, so this view never touches StoreKit. A nil
+    /// price means the App Store could not be reached: the row still describes the
+    /// product, but nothing can be bought without showing the price first.
+    let item: DisplayProduct
     let isOwned: Bool
     let isPurchasing: Bool
     let isRecommended: Bool
     let onBuy: () -> Void
 
-    private var title: String { product?.displayName ?? id.fallbackTitle }
-    private var detail: String { product?.description ?? id.marketingDescription }
+    private var title: String { item.title }
+    private var detail: String { item.detail }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -187,7 +189,7 @@ struct StoreProductRow: View {
                     TagChip(text: "Best value", systemImage: "star.fill", tint: Theme.accent)
                 }
                 Spacer(minLength: 0)
-                if let price = product?.displayPrice {
+                if let price = item.price {
                     Text(price).font(.headline.monospacedDigit())
                 }
             }
@@ -197,7 +199,7 @@ struct StoreProductRow: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 7) {
-                ForEach(id.benefits, id: \.self) {
+                ForEach(item.benefits, id: \.self) {
                     BulletRow(text: $0, symbol: "checkmark", tint: Theme.accent)
                 }
             }
@@ -223,22 +225,22 @@ struct StoreProductRow: View {
                     if isPurchasing {
                         ProgressView().tint(.white)
                     } else {
-                        Text(product.map { "Buy for \($0.displayPrice)" } ?? "Unavailable")
+                        Text(item.price.map { "Buy for \($0)" } ?? "Unavailable")
                             .font(.subheadline.weight(.semibold))
                     }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 13)
                 .background(
-                    product == nil ? AnyShapeStyle(Color(.tertiarySystemFill)) : AnyShapeStyle(Theme.brand),
+                    item.isPurchasable ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Color(.tertiarySystemFill)),
                     in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                 )
-                .foregroundStyle(product == nil ? Color.secondary : Color.white)
+                .foregroundStyle(item.isPurchasable ? Color.white : Color.secondary)
             }
             .buttonStyle(.plain)
-            .disabled(product == nil || isPurchasing)
+            .disabled(!item.isPurchasable || isPurchasing)
             .accessibilityLabel("Buy \(title)")
-            .accessibilityValue(product?.displayPrice ?? "Price unavailable")
+            .accessibilityValue(item.price ?? "Price unavailable")
         }
     }
 }

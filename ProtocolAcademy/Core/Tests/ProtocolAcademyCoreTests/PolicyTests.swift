@@ -57,6 +57,20 @@ struct EntitlementTests {
         #expect(EntitlementSet(owning: [.pro]).canAccess(paid))
     }
 
+    @Test("A display row falls back to built-in copy when the App Store is silent")
+    func displayProductFallback() {
+        let offline = DisplayProduct(id: .pro, price: nil)
+        #expect(offline.title == StoreProductID.pro.fallbackTitle)
+        #expect(offline.detail == StoreProductID.pro.marketingDescription)
+        #expect(offline.benefits == StoreProductID.pro.benefits)
+        #expect(!offline.isPurchasable, "nothing may be bought without showing a price first")
+
+        let live = DisplayProduct(id: .pro, title: "Academy Pro", detail: "Store copy", price: "£5.99")
+        #expect(live.title == "Academy Pro")
+        #expect(live.detail == "Store copy")
+        #expect(live.isPurchasable)
+    }
+
     @Test("Every product has complete paywall copy")
     func copy() {
         for id in StoreProductID.allCases {

@@ -70,6 +70,31 @@ public enum StoreProductID: String, CaseIterable, Sendable {
     }
 }
 
+/// One purchasable row, ready to render.
+///
+/// The paywall takes these rather than StoreKit `Product` values so the view layer
+/// does not depend on StoreKit at all: it makes the screen previewable, keeps the
+/// copy testable here in the core, and means a missing price is an explicit `nil`
+/// rather than an accident.
+public struct DisplayProduct: Identifiable, Hashable, Sendable {
+    public let id: StoreProductID
+    public let title: String
+    public let detail: String
+    /// Localised price from the App Store, or nil when it could not be fetched.
+    public let price: String?
+
+    public init(id: StoreProductID, title: String? = nil, detail: String? = nil, price: String?) {
+        self.id = id
+        self.title = title ?? id.fallbackTitle
+        self.detail = detail ?? id.marketingDescription
+        self.price = price
+    }
+
+    public var benefits: [String] { id.benefits }
+    /// Nothing can be bought without a price to show the user first.
+    public var isPurchasable: Bool { price != nil }
+}
+
 /// What the learner currently owns.
 public struct EntitlementSet: Hashable, Sendable {
     public private(set) var values: Set<Entitlement>
